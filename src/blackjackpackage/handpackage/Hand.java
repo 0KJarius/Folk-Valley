@@ -11,7 +11,9 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
 
 import blackjackpackage.cardpackage.Card;
 import blackjackpackage.cardpackage.PokerCard;
+import blackjackpackage.cardpackage.PokerCardSpecial;
 import blackjackpackage.cardpackage.UnoCard;
+import utilities.EventBus;
 import utilities.SwingUtils;
 
 import java.util.ArrayList;
@@ -89,7 +91,17 @@ public abstract class Hand extends JPanel
     	cardPanel.add(card);
         
         if (!(card instanceof UnoCard)) {
+        	if (EventBus.currentMatch != null && card instanceof PokerCardSpecial && ((PokerCardSpecial)card).getType() == PokerCardSpecial.Type.ACE) {
+        		if (score + card.getCardScore() > EventBus.currentMatch.getNatural()) {
+        			card.setCardScore(1);
+        		} else {
+        			card.setCardScore(11);
+        		}
+        	}
+        	
         	score += card.getCardScore();
+        	
+        	
         } else {
         	unoCards.add((UnoCard) card);
         }
