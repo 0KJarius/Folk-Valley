@@ -182,6 +182,7 @@ public class ButtonArea extends JPanel{
 		blackJack.getEnemyHand().reveal();
 		blackJack.getScoreArea().updateScoreLabel();
 		if (blackJack.getEnemyHand().getScore() > ((EventBus.currentMatch.getNatural() * 16) / 21)) {
+			System.out.println((EventBus.currentMatch.getNatural() * 16) / 21);
 			EventBus.currentMatch.checkTimer();
 		}
 		

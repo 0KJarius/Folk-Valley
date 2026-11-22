@@ -68,11 +68,9 @@ public class StageCollection {
 		stages.add(builder.build());
 		
 		builder.setStageName("TUTORIAL");
-		builder.setDestination(new BattlePrompt(EnemyCollection.PURSUER.getEnemy())
-);
+		builder.setDestination(new BattlePrompt(EnemyCollection.PURSUER.getEnemy()));
 		builder.setNextStage(stages.get(stages.size() - 1));
 		stages.add(builder.build());
-		System.out.print(stages.size());
 	}
 	//Stages are stored in reverse order (last level is on index 0)
 	public static StagePage createStagePage(int startIndex, int endIndex) {

@@ -28,7 +28,7 @@ public class MonopolyMan extends Enemy{
 				},
 				"monopolee",
 				"monopoly.png",
-				"AgainstTheMonopolee.wav",
+				"BlackjackCantbeThatSerious.wav",
 				"evilahhbeat.wav"
 		);
 	}
