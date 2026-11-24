@@ -120,6 +120,10 @@ public class BlackJackScreen extends JPanel{
     }
 	
 	public void addCard(Hand hand) {
+		if (getDeck().getSize() == 0) {
+			return;
+		}
+		
 		Card addedCard = getDeck().getCard();
 		getDeck().removeCard(addedCard);
 		hand.addNewCard(addedCard);

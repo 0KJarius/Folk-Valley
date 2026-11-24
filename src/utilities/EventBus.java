@@ -19,10 +19,10 @@ public abstract class EventBus {
 	
 	public static void hardResetMatch() 
 	{
-		player.resetWallet();
 		currentMatch.resetDeck();
-		currentMatch.reset();
+		player.resetWallet();
 		currentMatch.hardResetStats();
+		currentMatch.reset();
 	}
 	
 	public static void executeAfterTime(int miliSeconds, Signal task) {

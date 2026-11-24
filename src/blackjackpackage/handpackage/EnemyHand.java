@@ -3,6 +3,7 @@ package blackjackpackage.handpackage;
 
 import blackjackpackage.cardpackage.Card;
 import blackjackpackage.cardpackage.UnoCard;
+import utilities.EventBus;
 import utilities.Signal;
 
 public class EnemyHand extends Hand{
@@ -39,7 +40,7 @@ public class EnemyHand extends Hand{
         	setScore(getScore() + (getCards().get(1).getCardScore() - getDebt()));
         }
         
-        if (getScore() <= 16){
+        if (getScore() <= (EventBus.currentMatch.getNatural() * 16) / 21){
         	isHitting = true;
             task.doTask();
         }
