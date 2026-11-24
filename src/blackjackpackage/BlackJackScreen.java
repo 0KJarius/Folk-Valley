@@ -67,6 +67,7 @@ public class BlackJackScreen extends JPanel{
 						doTask();
 					} else {
 						checkTimer();
+						blackJack.getEnemyHand().setHitting(false);
 					}
 				}	
             };

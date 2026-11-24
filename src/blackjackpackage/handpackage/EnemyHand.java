@@ -38,6 +38,7 @@ public class EnemyHand extends Hand{
         	applyUnoCards();
         } else {
         	setScore(getScore() + (getCards().get(1).getCardScore() - getDebt()));
+        	applyUnoCards();
         }
         
         if (getScore() <= (EventBus.currentMatch.getNatural() * 16) / 21){
@@ -45,4 +46,10 @@ public class EnemyHand extends Hand{
             task.doTask();
         }
     }
+
+	public void setHitting(boolean isHitting) {
+		this.isHitting = isHitting;
+	}
+    
+    
 }
