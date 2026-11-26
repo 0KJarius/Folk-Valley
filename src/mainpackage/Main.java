@@ -16,7 +16,7 @@ public class Main
     {
     	SaveManager.loadGame();
     	//test pubert for getResource
-    	ImageIcon testPubert = new ImageIcon(Main.class.getResource("../Assets/kid-named-pubert.png"));
+    	ImageIcon testPubert = new ImageIcon(Main.class.getResource("/Assets/kid-named-pubert.png"));
     	SwingUtilities.invokeLater(()->{
     		System.setProperty("awt.useSystemAAFontSettings","off"); 
             System.setProperty("swing.aatext", "false");

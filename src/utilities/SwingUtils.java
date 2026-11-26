@@ -12,6 +12,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.net.URL;
 
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
@@ -28,7 +29,7 @@ import javax.swing.text.BadLocationException;
 import javax.swing.text.DefaultHighlighter;
 
 public abstract class SwingUtils {
-	public static final String ASSETS_PATH = "../Assets/";
+	public static final String ASSETS_PATH = "/Assets/";
 	
 	
 	
@@ -129,6 +130,11 @@ public abstract class SwingUtils {
     
     public static ImageIcon getImage(String filePath)
     {
+    	URL imgUrl = SwingUtils.class.getResource(ASSETS_PATH + filePath);
+    	if (imgUrl == null) {
+    		System.out.println("IMAGE NOT FOUND: " + ASSETS_PATH + filePath);
+    	}
+    	
         ImageIcon icon = new ImageIcon(SwingUtils.class.getResource(ASSETS_PATH + filePath));
         ImageTracker.getImageMap().put(icon, filePath);
         return icon;
@@ -137,27 +143,27 @@ public abstract class SwingUtils {
     
     public static ImageIcon getImage(String filePath, int width, int height)
     {
-        ImageIcon icon = getImage(ASSETS_PATH + filePath);
+        ImageIcon icon = getImage(filePath);
         Image image = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
         return new ImageIcon(image);
     }
 
     public static ImageIcon getImage(String filePath, int mult){
-        ImageIcon icon = getImage(ASSETS_PATH + filePath);
+        ImageIcon icon = getImage(filePath);
         Image image = icon.getImage().getScaledInstance(icon.getIconWidth() * mult, icon.getIconHeight() * mult, Image.SCALE_FAST);
         return new ImageIcon(image);
     }
 
 
     public static JLabel createImageAt(String filePath, Point location){
-        ImageIcon image = getImage(ASSETS_PATH + filePath);
+        ImageIcon image = getImage(filePath);
         JLabel imageLabel = new JLabel(image);
         imageLabel.setBounds(location.x, location.y, image.getIconWidth(), image.getIconHeight());
         return imageLabel;
     }
 
     public static JLabel createImageAt(String filePath, Point location, int mult){
-    	ImageIcon image = getImage(ASSETS_PATH + filePath, mult);
+    	ImageIcon image = getImage(filePath, mult);
         JLabel imageLabel = new JLabel(image);
         imageLabel.setBounds(location.x, location.y, image.getIconWidth(), image.getIconHeight());
         return imageLabel;

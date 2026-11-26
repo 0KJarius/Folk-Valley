@@ -5,7 +5,7 @@ import java.awt.Dimension;
 public abstract class GlobalConstants {
 	public static final Dimension SCREEN_SIZE = new Dimension(1280, 720);
 	public static final String POKERCARD = "Cards/Poker Cards/";
-	public static final String FONT_PATH = "../Assets/fonts/";
+	public static final String FONT_PATH = "/Assets/fonts/";
 	public static final String MARTIAN_MONO = FONT_PATH + "MartianMono-VariableFont_wdth,wght.ttf";
 	public static final String HONK = FONT_PATH + "Honk-Regular-VariableFont_MORF,SHLN.ttf";
 	public static final String VCR_MONO = FONT_PATH + "VCR_OSD_MONO_1.001.ttf";

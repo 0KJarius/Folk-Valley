@@ -1,5 +1,7 @@
 package utilities;
 import java.io.IOException;
+import java.net.URL;
+
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
@@ -11,8 +13,8 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 
 public abstract class SoundBus {
     //Common SFX
-	private static final String SFX_PATH = "../Assets/sfx/";
-	private static final String SONG_PATH = "../Assets/songs/";
+	private static final String SFX_PATH = "/Assets/sfx/";
+	private static final String SONG_PATH = "/Assets/songs/";
 
     private static Clip currentSong;
     private static boolean isPaused = false;
@@ -22,6 +24,12 @@ public abstract class SoundBus {
 
     public static void playSFX(String filePath) throws UnsupportedAudioFileException, IOException, LineUnavailableException
     {
+    	URL soundUrl = SoundBus.class.getResource(SFX_PATH + filePath);
+    	if (soundUrl == null) {
+    		System.out.println("SOUND EFFECT NOT FOUND: " + SFX_PATH + filePath);
+    		return;
+    	}
+    	
         Clip sound = AudioSystem.getClip();   
         AudioInputStream audioStream = AudioSystem.getAudioInputStream(SoundBus.class.getResource(SFX_PATH + filePath));
         sound.open(audioStream);
