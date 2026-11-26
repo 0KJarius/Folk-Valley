@@ -102,6 +102,16 @@ public class TutorialMatch extends BlackJackScreen{
 		public boolean doTask() {
 			prompt.setBlockers(310, 349, 1072, 0);
 			prompt.setTutorialText("This is the Card Counter. If this hits 0, you lose no matter what.");
+			prompt.setTask(cardCountPrompt2);
+			return false;
+		}
+	};
+	
+	private Signal cardCountPrompt2 = new Signal() {
+		@Override
+		public boolean doTask() {
+			prompt.setBlockers(310, 349, 1072, 0);
+			prompt.setTutorialText("Additionally, cards used during a match are gone forever! To restore your card count after matches you can buy Card Packs at the Shop.");
 			prompt.setTask(terminalPrompt);
 			return false;
 		}
