@@ -14,6 +14,7 @@ import savepackage.SaveManager;
 import utilities.EventBus;
 import utilities.GlobalConstants;
 import utilities.Signal;
+import utilities.SwingUtils;
 
 public class MainFrame extends JFrame{
 	public static final MainFrame FRAME = new MainFrame();
@@ -22,6 +23,7 @@ public class MainFrame extends JFrame{
 	JLayeredPane baseLayer;
 	
 	private MainFrame() {
+		this.setIconImage(SwingUtils.getImage("icon.png").getImage());
 		this.setTitle("Folk Valley 2: Reign Of The Monopoly Man");
 		this.setVisible(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
