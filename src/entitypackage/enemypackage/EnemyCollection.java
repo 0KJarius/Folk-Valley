@@ -1,7 +1,8 @@
 package entitypackage.enemypackage;
 
 public enum EnemyCollection {
-	PURSUER(new Pursuer()),
+	//PURSUER(new Pursuer()),
+	HAOTWO(new HaoTwo()),
 	PROTOSUER(new Protosuer()),
 	NUMEROUNO(new NumeroUno()),
 	MONOPOLEE(new MonopolyMan()),

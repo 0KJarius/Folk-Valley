@@ -68,7 +68,7 @@ public class StageCollection {
 		stages.add(builder.build());
 		
 		builder.setStageName("TUTORIAL");
-		builder.setDestination(new BattlePrompt(EnemyCollection.PURSUER.getEnemy()));
+		builder.setDestination(new BattlePrompt(EnemyCollection.HAOTWO.getEnemy()));
 		builder.setNextStage(stages.get(stages.size() - 1));
 		stages.add(builder.build());
 	}

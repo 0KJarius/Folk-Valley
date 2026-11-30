@@ -39,13 +39,13 @@ public class TutorialMatch extends BlackJackScreen{
 	
 	
 	public TutorialMatch() {
-		super(EnemyCollection.PURSUER.getEnemy(), new TutorialDeck());
+		super(EnemyCollection.HAOTWO.getEnemy(), new TutorialDeck());
 		setBetTable(betTable);
 		
 	}
 	
 	public TutorialMatch(int natural) {
-		super(EnemyCollection.PURSUER.getEnemy(), natural, new TutorialDeck());
+		super(EnemyCollection.HAOTWO.getEnemy(), natural, new TutorialDeck());
 	}
 
 
